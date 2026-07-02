@@ -1,0 +1,39 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #F59E0B;
+  --primary-dark: #D97706;
+  --primary-light: #FBBF24;
+  --primary-bg: rgba(245, 158, 11, 0.1);
+  --secondary: #3B82F6;
+  --secondary-dark: #2563EB;
+  --accent: #8B5CF6;
+  --dark: #1E293B;
+  --dark-light: #334155;
+  --gray: #64748B;
+  --gray-light: #94A3B8;
+  --light: #F8FAFC;
+  --white: #FFFFFF;
+  --gradient-primary: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --gradient-secondary: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  --gradient-dark: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+.App {
+  min-height: 100vh;
+}

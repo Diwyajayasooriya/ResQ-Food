@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Dashboard - ResQ-Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #F59E0B; --primary-dark: #D97706; --secondary: #3B82F6; --dark: #1E293B; --gray: #64748B; --light: #F8FAFC; --danger: #EF4444; --success: #10B981; --gradient-primary: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        body { font-family: 'Inter', sans-serif; background: var(--light); }
+        
+        .navbar { background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6rem; font-weight: 800; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; }
+        .logo span { font-size: 1.8rem; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; cursor: pointer; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .hero-dashboard { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?w=1600'); background-size: cover; background-position: center; padding: 8rem 5% 4rem; text-align: center; color: white; margin-top: 60px; }
+        .hero-dashboard h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+        
+        .dashboard-container { max-width: 1400px; margin: 0 auto; padding: 3rem 5%; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+        .stat-card { background: white; border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: var(--shadow-lg); border: 1px solid #E2E8F0; }
+        .stat-number { font-size: 2rem; font-weight: 800; color: var(--primary-dark); }
+        
+        .two-columns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; }
+        .card { background: white; border-radius: 24px; padding: 1.8rem; box-shadow: var(--shadow-lg); border: 1px solid #E2E8F0; }
+        .card h3 { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #E2E8F0; border-radius: 12px; }
+        .form-group input:focus { outline: none; border-color: var(--primary); }
+        
+        .quantity-type { display: flex; gap: 1rem; margin-bottom: 1rem; }
+        .quantity-option { flex: 1; padding: 10px; text-align: center; border: 2px solid #E2E8F0; border-radius: 12px; cursor: pointer; }
+        .quantity-option.selected { border-color: var(--primary); background: rgba(245,158,11,0.1); color: var(--primary-dark); font-weight: 600; }
+        
+        .quantity-input-group { display: flex; gap: 0.5rem; align-items: center; }
+        .quantity-input-group input { flex: 1; }
+        .quantity-unit { padding: 12px 15px; background: var(--light); border-radius: 12px; color: var(--gray); font-weight: 600; }
+        
+        .btn-submit { width: 100%; padding: 12px; background: var(--gradient-primary); color: white; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; }
+        .btn-submit:hover { transform: translateY(-2px); }
+        
+        .food-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; max-height: 550px; overflow-y: auto; }
+        .food-item-card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid #E2E8F0; }
+        .food-item-image { height: 100px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; }
+        .food-item-emoji { font-size: 3rem; background: rgba(255,255,255,0.15); width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .food-item-content { padding: 1rem; }
+        .food-item-name { font-weight: 700; margin-bottom: 0.25rem; }
+        .food-item-meta { display: flex; justify-content: space-between; align-items: center; margin: 0.5rem 0; flex-wrap: wrap; gap: 0.5rem; }
+        .badge-kg { background: #D1FAE5; color: #065F46; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
+        .badge-pieces { background: #FEF3C7; color: #92400E; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
+        .expiry-badge { font-size: 0.7rem; font-weight: 600; color: var(--danger); }
+        
+        .btn-icon { padding: 6px 12px; border: none; border-radius: 8px; cursor: pointer; font-size: 0.7rem; font-weight: 600; margin: 0 2px; }
+        .btn-edit { background: var(--secondary); color: white; }
+        .btn-delete { background: var(--danger); color: white; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: white; border-radius: 24px; padding: 2rem; max-width: 500px; width: 90%; }
+        .close { float: right; font-size: 1.5rem; cursor: pointer; }
+        
+        .alert-success { background: #D1FAE5; color: #065F46; padding: 0.75rem; border-radius: 12px; margin-top: 1rem; text-align: center; }
+        .alert-error { background: #FEE2E2; color: #991B1B; padding: 0.75rem; border-radius: 12px; margin-top: 1rem; text-align: center; }
+        
+        .footer { background: var(--dark); color: white; text-align: center; padding: 2rem; margin-top: 3rem; }
+        
+        @media (max-width: 968px) { .two-columns { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo"><span>🍽️</span> ResQ-Food</a>
+    <ul class="nav-links"><li><a href="#" onclick="logout()">Logout</a></li></ul>
+</nav>
+
+<section class="hero-dashboard">
+    <h1 id="welcomeMessage">Welcome, Restaurant!</h1>
+    <p>Manage your surplus food inventory</p>
+</section>
+
+<div class="dashboard-container">
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number" id="totalItems">0</div><div>Total Items</div></div>
+        <div class="stat-card"><div class="stat-number" id="totalKg">0</div><div>Total (kg)</div></div>
+        <div class="stat-card"><div class="stat-number" id="totalPieces">0</div><div>Total Pieces</div></div>
+        <div class="stat-card"><div class="stat-number" id="expiringSoon">0</div><div>Expiring in 24h</div></div>
+    </div>
+
+    <div class="two-columns">
+        <div class="card">
+            <h3><i class="fas fa-plus-circle"></i> Add New Food Item</h3>
+            <form id="addFoodForm">
+                <div class="form-group"><label>Food Name *</label><input type="text" id="foodName" required placeholder="e.g., Noodles, Pizza, Rice"></div>
+                <div class="form-group">
+                    <label>Food Emoji</label>
+                    <select id="foodEmoji">
+                        <option value="🍜">🍜 Noodles</option><option value="🍕">🍕 Pizza</option>
+                        <option value="🍔">🍔 Burger</option><option value="🍣">🍣 Sushi</option>
+                        <option value="🍛">🍛 Curry</option><option value="🍝">🍝 Pasta</option>
+                        <option value="🥗">🥗 Salad</option><option value="🍚">🍚 Rice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity Type *</label>
+                    <div class="quantity-type" id="quantityTypeSelector">
+                        <div class="quantity-option" data-type="kg"><i class="fas fa-weight-hanging"></i> Kilograms (kg)</div>
+                        <div class="quantity-option" data-type="pieces"><i class="fas fa-pizza-slice"></i> Pieces (count)</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Quantity *</label>
+                    <div class="quantity-input-group">
+                        <input type="number" id="quantity" step="0.1" required placeholder="Enter quantity">
+                        <span class="quantity-unit" id="quantityUnit">kg</span>
+                    </div>
+                </div>
+                <div class="form-group"><label>Description</label><textarea id="description" rows="2" placeholder="Describe the food..."></textarea></div>
+                <div class="form-group"><label>Expiry Date & Time *</label><input type="datetime-local" id="expiry" required></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-cloud-upload-alt"></i> Post Surplus Food</button>
+            </form>
+            <div id="addMessage"></div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-list"></i> My Food Items</h3>
+            <div id="foodItemsList" class="food-items-grid">
+                <div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h3>Edit Food Item</h3><span class="close" onclick="closeModal()">&times;</span></div>
+        <form id="editForm">
+            <input type="hidden" id="editId">
+            <div class="form-group"><label>Food Name</label><input type="text" id="editFoodName" required></div>
+            <div class="form-group"><label>Food Emoji</label><select id="editFoodEmoji"><option value="🍜">🍜 Noodles</option><option value="🍕">🍕 Pizza</option><option value="🍔">🍔 Burger</option></select></div>
+            <div class="form-group"><label>Quantity Type</label>
+                <div class="quantity-type" id="editQuantityTypeSelector">
+                    <div class="quantity-option" data-type="kg">Kilograms (kg)</div>
+                    <div class="quantity-option" data-type="pieces">Pieces (count)</div>
+                </div>
+            </div>
+            <div class="form-group"><label>Quantity</label><input type="number" id="editQuantity" step="0.1" required></div>
+            <div class="form-group"><label>Description</label><textarea id="editDescription" rows="2"></textarea></div>
+            <div class="form-group"><label>Expiry Date & Time</label><input type="datetime-local" id="editExpiry" required></div>
+            <button type="submit" class="btn-submit">Update Item</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer"><p>© 2024 ResQ-Food - Food Waste Reduction Platform</p></footer>
+
+<script>
+    const API_BASE = 'http://localhost:5000/api';
+    let selectedQuantityType = 'kg';
+    
+    // Quantity Type Selector
+    document.querySelectorAll('#quantityTypeSelector .quantity-option').forEach(opt => {
+        opt.onclick = () => {
+            document.querySelectorAll('#quantityTypeSelector .quantity-option').forEach(o => o.classList.remove('selected'));
+            opt.classList.add('selected');
+            selectedQuantityType = opt.dataset.type;
+            document.getElementById('quantityUnit').textContent = selectedQuantityType === 'kg' ? 'kg' : 'pieces';
+            document.getElementById('quantity').step = selectedQuantityType === 'kg' ? '0.1' : '1';
+            document.getElementById('quantity').placeholder = selectedQuantityType === 'kg' ? 'e.g., 5.5' : 'e.g., 20';
+        };
+    });
+    document.querySelector('#quantityTypeSelector .quantity-option').click();
+    
+    function setDefaultExpiry() {
+        const expiryInput = document.getElementById('expiry');
+        const defaultDate = new Date();
+        defaultDate.setHours(defaultDate.getHours() + 4);
+        expiryInput.value = defaultDate.toISOString().slice(0, 16);
+    }
+    setDefaultExpiry();
+    
+    async function checkAuth() {
+        try {
+            const response = await fetch(`${API_BASE}/auth/me`, { credentials: 'include' });
+            if (!response.ok) throw new Error();
+            const user = await response.json();
+            if (user.role !== 'restaurant') throw new Error();
+            document.getElementById('welcomeMessage').innerHTML = `Welcome, ${user.name}! 🍽️`;
+            return true;
+        } catch (error) {
+            window.location.href = 'login.html';
+            return false;
+        }
+    }
+    
+    async function loadFoodItems() {
+        try {
+            const response = await fetch(`${API_BASE}/restaurant/foods`, { credentials: 'include' });
+            const foods = await response.json();
+            const container = document.getElementById('foodItemsList');
+            
+            if (foods.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:2rem;">No food items yet. Add your first item above!</div>`;
+                document.getElementById('totalItems').textContent = '0';
+                document.getElementById('totalKg').textContent = '0';
+                document.getElementById('totalPieces').textContent = '0';
+                document.getElementById('expiringSoon').textContent = '0';
+                return;
+            }
+            
+            let totalKg = 0, totalPieces = 0, expiringSoon = 0;
+            
+            container.innerHTML = foods.map(food => {
+                const isKg = food.quantity_type === 'kg';
+                if (isKg) totalKg += food.quantity_kg;
+                else totalPieces += food.quantity_kg;
+                if (food.hours_left <= 24) expiringSoon++;
+                
+                return `
+                    <div class="food-item-card">
+                        <div class="food-item-image"><div class="food-item-emoji">${food.emoji || '🍽️'}</div></div>
+                        <div class="food-item-content">
+                            <div class="food-item-name">${escapeHtml(food.food_name)}</div>
+                            <div class="food-item-meta">
+                                <span class="${isKg ? 'badge-kg' : 'badge-pieces'}">${food.quantity_kg} ${isKg ? 'kg' : 'pieces'}</span>
+                                <span class="expiry-badge">${food.hours_left} hours left</span>
+                            </div>
+                            <div>
+                                <button class="btn-icon btn-edit" onclick="editFood(${food.id})">✏️ Edit</button>
+                                <button class="btn-icon btn-delete" onclick="deleteFood(${food.id})">🗑️ Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('totalItems').textContent = foods.length;
+            document.getElementById('totalKg').textContent = totalKg.toFixed(1);
+            document.getElementById('totalPieces').textContent = totalPieces;
+            document.getElementById('expiringSoon').textContent = expiringSoon;
+        } catch (error) {
+            container.innerHTML = '<div style="text-align:center; padding:2rem; color:red;">Error loading foods</div>';
+        }
+    }
+    
+    function escapeHtml(text) { if (!text) return ''; const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+    
+    document.getElementById('addFoodForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const data = {
+            food_name: document.getElementById('foodName').value,
+            emoji: document.getElementById('foodEmoji').value,
+            quantity_type: selectedQuantityType,
+            quantity_kg: parseFloat(document.getElementById('quantity').value),
+            description: document.getElementById('description').value,
+            expiry_time: new Date(document.getElementById('expiry').value).toISOString()
+        };
+        
+        console.log("📤 Sending:", data);
+        
+        const submitBtn = document.querySelector('.btn-submit');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Posting...';
+        
+        try {
+            const response = await fetch(`${API_BASE}/restaurant/foods`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            console.log("📥 Response:", result);
+            
+            if (response.ok) {
+                document.getElementById('addMessage').innerHTML = '<div class="alert-success">✅ Food item added successfully!</div>';
+                document.getElementById('addFoodForm').reset();
+                setDefaultExpiry();
+                document.querySelector('#quantityTypeSelector .quantity-option').click();
+                loadFoodItems();
+                setTimeout(() => document.getElementById('addMessage').innerHTML = '', 3000);
+            } else {
+                document.getElementById('addMessage').innerHTML = `<div class="alert-error">❌ ${result.error || 'Error'}</div>`;
+            }
+        } catch (error) {
+            document.getElementById('addMessage').innerHTML = '<div class="alert-error">❌ Connection error</div>';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        }
+    });
+    
+    window.editFood = async (id) => {
+        const response = await fetch(`${API_BASE}/restaurant/foods`, { credentials: 'include' });
+        const foods = await response.json();
+        const food = foods.find(f => f.id === id);
+        
+        document.getElementById('editId').value = food.id;
+        document.getElementById('editFoodName').value = food.food_name;
+        document.getElementById('editFoodEmoji').value = food.emoji || '🍜';
+        document.getElementById('editQuantity').value = food.quantity_kg;
+        document.getElementById('editDescription').value = food.description || '';
+        
+        const isKg = food.quantity_type === 'kg';
+        document.getElementById('editQuantityUnit').textContent = isKg ? 'kg' : 'pieces';
+        
+        document.querySelectorAll('#editQuantityTypeSelector .quantity-option').forEach(opt => {
+            opt.classList.remove('selected');
+            if ((isKg && opt.dataset.type === 'kg') || (!isKg && opt.dataset.type === 'pieces')) {
+                opt.classList.add('selected');
+            }
+        });
+        
+        const expiryDate = new Date(food.expiry_time);
+        document.getElementById('editExpiry').value = expiryDate.toISOString().slice(0, 16);
+        document.getElementById('editModal').style.display = 'flex';
+    };
+    
+    document.querySelectorAll('#editQuantityTypeSelector .quantity-option').forEach(opt => {
+        opt.onclick = () => {
+            document.querySelectorAll('#editQuantityTypeSelector .quantity-option').forEach(o => o.classList.remove('selected'));
+            opt.classList.add('selected');
+            const type = opt.dataset.type;
+            document.getElementById('editQuantityUnit').textContent = type === 'kg' ? 'kg' : 'pieces';
+            document.getElementById('editQuantity').step = type === 'kg' ? '0.1' : '1';
+        };
+    });
+    
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editId').value;
+        const selectedType = document.querySelector('#editQuantityTypeSelector .quantity-option.selected').dataset.type;
+        
+        const data = {
+            food_name: document.getElementById('editFoodName').value,
+            emoji: document.getElementById('editFoodEmoji').value,
+            quantity_type: selectedType,
+            quantity_kg: parseFloat(document.getElementById('editQuantity').value),
+            description: document.getElementById('editDescription').value,
+            expiry_time: new Date(document.getElementById('editExpiry').value).toISOString()
+        };
+        
+        const response = await fetch(`${API_BASE}/restaurant/foods/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+            closeModal();
+            loadFoodItems();
+        } else {
+            alert('Error updating food');
+        }
+    });
+    
+    window.deleteFood = async (id) => {
+        if (confirm('Delete this food item?')) {
+            await fetch(`${API_BASE}/restaurant/foods/${id}`, { method: 'DELETE', credentials: 'include' });
+            loadFoodItems();
+        }
+    };
+    
+    window.logout = async () => {
+        await fetch(`${API_BASE}/auth/logout`, { method: 'POST', credentials: 'include' });
+        window.location.href = 'index.html';
+    };
+    
+    function closeModal() { document.getElementById('editModal').style.display = 'none'; }
+    
+    async function init() { if (await checkAuth()) { loadFoodItems(); setInterval(loadFoodItems, 30000); } }
+    init();
+</script>
+</body>
+</html>

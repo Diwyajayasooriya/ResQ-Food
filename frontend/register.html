@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ResQ-Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #D97706;
+            --primary-light: #FBBF24;
+            --primary-bg: rgba(245, 158, 11, 0.1);
+            --dark: #1E293B;
+            --dark-light: #334155;
+            --gray: #64748B;
+            --gray-light: #94A3B8;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --gradient-primary: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero-register {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?w=1600');
+            background-size: cover;
+            background-position: center;
+            padding: 8rem 5% 4rem;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .hero-register h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-register p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main Container */
+        .register-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* Role Selector Cards */
+        .role-selector {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+
+        .role-card {
+            flex: 1;
+            max-width: 350px;
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #E2E8F0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .role-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .role-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .role-card.selected::before {
+            transform: scaleX(1);
+        }
+
+        .role-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .role-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .role-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .selected-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Form Container */
+        .form-wrapper {
+            background: white;
+            border-radius: 32px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            margin-top: 2rem;
+        }
+
+        .form-side {
+            padding: 2.5rem;
+        }
+
+        .image-side {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2.5rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.pexels.com/photos/6646867/pexels-photo-6646867.jpeg?w=800') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .image-side-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-side h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .image-side p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .image-stats {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .image-stat {
+            text-align: center;
+        }
+
+        .image-stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .image-stat-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        /* Form Styles */
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .form-subtitle {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+
+        .form-group label i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-bg);
+        }
+
+        /* Time Slot Styles */
+        .time-slot-group {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .time-slot-title {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .time-row {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .time-input {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .time-input input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .alert-success {
+            background: #D1FAE5;
+            color: #065F46;
+            padding: 0.75rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .alert-error {
+            background: #FEE2E2;
+            color: #991B1B;
+            padding: 0.75rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .back-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .form-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .image-side {
+                display: none;
+            }
+            .role-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            .role-card {
+                max-width: 100%;
+            }
+            .hero-register h1 {
+                font-size: 2rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .time-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <span>🍽️</span> ResQ-Food
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        <li><a href="register.html" class="btn-register"><i class="fas fa-user-plus"></i> Register</a></li>
+
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-register">
+    <h1>Join the Movement</h1>
+    <p>Be part of the solution to reduce food waste and feed communities</p>
+</section>
+
+<div class="register-container">
+    <!-- Role Selection Cards -->
+    <div class="role-selector" id="roleSelector">
+        <div class="role-card" data-role="restaurant">
+            <div class="role-icon">🏪</div>
+            <h3>Register as Restaurant</h3>
+            <p>Post surplus food, reduce waste, and help your community</p>
+            <span class="selected-badge" id="restaurantBadge" style="display: none;">✓ Selected</span>
+        </div>
+        <div class="role-card" data-role="charity">
+            <div class="role-icon">💚</div>
+            <h3>Register as Charity</h3>
+            <p>Claim surplus food and feed those in need</p>
+            <span class="selected-badge" id="charityBadge" style="display: none;">✓ Selected</span>
+        </div>
+    </div>
+
+    <!-- Form with Image Side -->
+    <div class="form-wrapper">
+        <div class="form-side">
+            <div class="form-title" id="formTitle">🏪 Restaurant Registration</div>
+            <div class="form-subtitle" id="formSubtitle">Fill out the details below to join as a restaurant partner</div>
+            
+            <div id="messageArea"></div>
+            
+            <form id="registerForm">
+                <!-- Common Fields -->
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Restaurant Name *</label>
+                    <input type="text" id="name" required placeholder="Your restaurant name">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" id="email" required placeholder="contact@example.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+1 234 567 8900">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password *</label>
+                    <input type="password" id="password" required placeholder="Create a strong password">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Address *</label>
+                    <input type="text" id="address" required placeholder="Street address, city, postal code">
+                </div>
+                
+                <!-- Restaurant Specific Fields -->
+                <div id="restaurantFields">
+                    <div class="form-group">
+                        <label><i class="fas fa-utensils"></i> Restaurant Type *</label>
+                        <select id="restaurantType">
+                            <option value="Pizza">🍕 Pizza Restaurant</option>
+                            <option value="Sushi">🍣 Sushi Restaurant</option>
+                            <option value="Burger">🍔 Burger Joint</option>
+                            <option value="Indian">🍛 Indian Cuisine</option>
+                            <option value="Italian">🍝 Italian Ristorante</option>
+                            <option value="Chinese">🥢 Chinese Restaurant</option>
+                            <option value="Mexican">🌮 Mexican Taqueria</option>
+                            <option value="Cafe">☕ Cafe / Bakery</option>
+                            <option value="Other">🍽️ Other</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Opening Hours with Separate Weekday/Weekend Slots -->
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Opening Hours</label>
+                        
+                        <!-- Weekday Hours -->
+                        <div class="time-slot-group">
+                            <div class="time-slot-title">📅 Weekdays (Monday - Friday)</div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="weekdaysClosed"> 
+                                <label for="weekdaysClosed">Closed on weekdays</label>
+                            </div>
+                            <div id="weekdaysHours">
+                                <div class="time-row">
+                                    <div class="time-input">
+                                        <div class="time-label">Open Time</div>
+                                        <input type="time" id="weekdaysOpen" value="09:00">
+                                    </div>
+                                    <div class="time-input">
+                                        <div class="time-label">Close Time</div>
+                                        <input type="time" id="weekdaysClose" value="21:00">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Weekend Hours -->
+                        <div class="time-slot-group">
+                            <div class="time-slot-title">📅 Weekend (Saturday - Sunday)</div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="weekendClosed"> 
+                                <label for="weekendClosed">Closed on weekends</label>
+                            </div>
+                            <div id="weekendHours">
+                                <div class="time-row">
+                                    <div class="time-input">
+                                        <div class="time-label">Open Time</div>
+                                        <input type="time" id="weekendOpen" value="10:00">
+                                    </div>
+                                    <div class="time-input">
+                                        <div class="time-label">Close Time</div>
+                                        <input type="time" id="weekendClose" value="18:00">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charity Specific Fields -->
+                <div id="charityFields" style="display: none;">
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> Charity Registration # *</label>
+                        <input type="text" id="charityReg" placeholder="e.g., CH-12345 / NGO-67890">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-heart"></i> Mission Statement</label>
+                        <textarea id="mission" rows="2" placeholder="Describe your charity's mission and the communities you serve..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-users"></i> Approximate People Served Monthly</label>
+                        <input type="text" id="peopleServed" placeholder="e.g., 500+ families">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="submitBtn">🏪 Register as Restaurant →</button>
+            </form>
+            <div class="back-link">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+        
+        <div class="image-side">
+            <div class="image-side-content">
+                <h3 id="imageTitle">🍽️ Join as a Restaurant</h3>
+                <p id="imageText">Help reduce food waste by posting your surplus food. Connect with local charities and make a difference in your community.</p>
+                <div class="image-stats">
+                    <div class="image-stat">
+                        <div class="image-stat-number">5+</div>
+                        <div class="image-stat-label">Restaurants</div>
+                    </div>
+                    <div class="image-stat">
+                        <div class="image-stat-number">3+</div>
+                        <div class="image-stat-label">Charities</div>
+                    </div>
+                    <div class="image-stat">
+                        <div class="image-stat-number">500+</div>
+                        <div class="image-stat-label">Meals Saved</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© 2024 ResQ-Food - Food Waste Reduction Platform</p>
+    <p style="margin-top: 0.5rem; opacity: 0.7;">🌍 Saving food, feeding communities</p>
+</footer>
+
+<script>
+    const API_BASE = 'http://localhost:5000/api';
+    let selectedRole = 'restaurant';
+
+    // Toggle weekday hours
+    document.getElementById('weekdaysClosed').addEventListener('change', (e) => {
+        const inputs = document.getElementById('weekdaysHours').querySelectorAll('input');
+        inputs.forEach(input => input.disabled = e.target.checked);
+        if (e.target.checked) {
+            document.getElementById('weekdaysHours').style.opacity = '0.5';
+        } else {
+            document.getElementById('weekdaysHours').style.opacity = '1';
+        }
+    });
+    
+    // Toggle weekend hours
+    document.getElementById('weekendClosed').addEventListener('change', (e) => {
+        const inputs = document.getElementById('weekendHours').querySelectorAll('input');
+        inputs.forEach(input => input.disabled = e.target.checked);
+        if (e.target.checked) {
+            document.getElementById('weekendHours').style.opacity = '0.5';
+        } else {
+            document.getElementById('weekendHours').style.opacity = '1';
+        }
+    });
+
+    // Role selection handler
+    document.querySelectorAll('.role-card').forEach(card => {
+        card.onclick = () => {
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedRole = card.dataset.role;
+            
+            // Update badges
+            document.getElementById('restaurantBadge').style.display = selectedRole === 'restaurant' ? 'inline-block' : 'none';
+            document.getElementById('charityBadge').style.display = selectedRole === 'charity' ? 'inline-block' : 'none';
+            
+            // Show/hide role-specific fields
+            const isRestaurant = selectedRole === 'restaurant';
+            document.getElementById('restaurantFields').style.display = isRestaurant ? 'block' : 'none';
+            document.getElementById('charityFields').style.display = isRestaurant ? 'none' : 'block';
+            
+            // Update form title and button
+            if (isRestaurant) {
+                document.getElementById('formTitle').innerHTML = '🏪 Restaurant Registration';
+                document.getElementById('formSubtitle').innerHTML = 'Fill out the details below to join as a restaurant partner';
+                document.getElementById('submitBtn').innerHTML = '🏪 Register as Restaurant →';
+                document.getElementById('imageTitle').innerHTML = '🍽️ Join as a Restaurant';
+                document.getElementById('imageText').innerHTML = 'Help reduce food waste by posting your surplus food. Connect with local charities and make a difference in your community.';
+            } else {
+                document.getElementById('formTitle').innerHTML = '💚 Charity Registration';
+                document.getElementById('formSubtitle').innerHTML = 'Fill out the details below to join as a charity partner';
+                document.getElementById('submitBtn').innerHTML = '💚 Register as Charity →';
+                document.getElementById('imageTitle').innerHTML = '💚 Join as a Charity';
+                document.getElementById('imageText').innerHTML = 'Claim surplus food from local restaurants and help feed those in need in your community.';
+            }
+        };
+    });
+    
+    // Set default selection
+    document.querySelector('.role-card').click();
+
+    // Format opening hours for storage
+    function getFormattedOpeningHours() {
+        const weekdaysClosed = document.getElementById('weekdaysClosed').checked;
+        const weekendClosed = document.getElementById('weekendClosed').checked;
+        
+        let hours = '';
+        
+        if (weekdaysClosed && weekendClosed) {
+            hours = 'Closed All Days';
+        } else if (weekdaysClosed) {
+            const weekendOpen = document.getElementById('weekendOpen').value;
+            const weekendClose = document.getElementById('weekendClose').value;
+            hours = `Weekend: ${weekendOpen} - ${weekendClose}`;
+        } else if (weekendClosed) {
+            const weekdaysOpen = document.getElementById('weekdaysOpen').value;
+            const weekdaysClose = document.getElementById('weekdaysClose').value;
+            hours = `Weekdays: ${weekdaysOpen} - ${weekdaysClose}`;
+        } else {
+            const weekdaysOpen = document.getElementById('weekdaysOpen').value;
+            const weekdaysClose = document.getElementById('weekdaysClose').value;
+            const weekendOpen = document.getElementById('weekendOpen').value;
+            const weekendClose = document.getElementById('weekendClose').value;
+            hours = `Weekdays: ${weekdaysOpen} - ${weekdaysClose} | Weekend: ${weekendOpen} - ${weekendClose}`;
+        }
+        
+        return hours;
+    }
+
+    // Form submission
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const messageArea = document.getElementById('messageArea');
+        messageArea.innerHTML = '';
+        
+        const data = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            password: document.getElementById('password').value,
+            address: document.getElementById('address').value,
+            role: selectedRole,
+            restaurant_type: document.getElementById('restaurantType')?.value || '',
+            opening_hours: selectedRole === 'restaurant' ? getFormattedOpeningHours() : '',
+            charity_registration: document.getElementById('charityReg')?.value || '',
+            mission_statement: document.getElementById('mission')?.value || ''
+        };
+        
+        // Validation
+        if (!data.name || !data.email || !data.password || !data.address) {
+            messageArea.innerHTML = '<div class="alert-error">❌ Please fill all required fields!</div>';
+            return;
+        }
+        
+        if (selectedRole === 'charity' && !data.charity_registration) {
+            messageArea.innerHTML = '<div class="alert-error">❌ Charity Registration Number is required!</div>';
+            return;
+        }
+        
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '⏳ Registering...';
+        
+        try {
+            const response = await fetch(`${API_BASE}/auth/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                messageArea.innerHTML = '<div class="alert-success">✅ Registration successful! You can now login.</div>';
+                document.getElementById('registerForm').reset();
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } else {
+                messageArea.innerHTML = `<div class="alert-error">❌ ${result.error || 'Registration failed'}</div>`;
+            }
+        } catch (error) {
+            messageArea.innerHTML = '<div class="alert-error">❌ Connection error. Make sure the backend server is running.</div>';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = selectedRole === 'restaurant' ? '🏪 Register as Restaurant →' : '💚 Register as Charity →';
+        }
+    });
+</script>
+</body>
+</html>

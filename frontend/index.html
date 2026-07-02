@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResQ-Food - Save Food, Feed Communities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #D97706;
+            --primary-light: #FBBF24;
+            --primary-bg: rgba(245, 158, 11, 0.1);
+            --secondary: #3B82F6;
+            --secondary-dark: #2563EB;
+            --accent: #8B5CF6;
+            --dark: #1E293B;
+            --dark-light: #334155;
+            --gray: #64748B;
+            --gray-light: #94A3B8;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --gradient-primary: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            --gradient-secondary: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            --gradient-dark: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-register-nav {
+            background: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            color: white !important;
+        }
+
+        .btn-register-nav:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section - Full Screen with Background Image */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?w=1600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Stats Section - LARGE */
+        .stats-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid #E2E8F0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 5rem 5%;
+            background: var(--light);
+        }
+
+        .impact-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .impact-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .impact-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .impact-content {
+            padding: 1.8rem;
+            text-align: center;
+        }
+
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .impact-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .impact-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 1.8rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            background: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: var(--primary-bg);
+            color: var(--primary-dark);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.pexels.com/photos/316466/pexels-photo-316466.jpeg?w=1600') center/cover;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .testimonials-section .section-header h2 {
+            color: white;
+        }
+
+        .testimonials-section .section-header p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 3rem auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 28px;
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            background: white;
+            box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-card.featured {
+            background: white;
+            transform: scale(1.02);
+            border: 2px solid var(--primary);
+        }
+
+        .testimonial-card.featured:hover {
+            transform: scale(1.02) translateY(-8px);
+        }
+
+        .testimonial-quote-icon {
+            font-size: 4rem;
+            font-family: 'Georgia', serif;
+            color: var(--primary);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-info {
+            flex: 1;
+        }
+
+        .testimonial-name {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 0.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .testimonial-rating i {
+            color: #FBBF24;
+            font-size: 0.85rem;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+            padding: 4rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            background: var(--primary);
+            color: white;
+            padding: 12px 32px;
+            font-weight: 700;
+        }
+
+        .btn-cta:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chat-widget:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        .chat-widget i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .impact-container {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <span>🍽️</span> ResQ-Food
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        <li><a href="register.html" class="btn-register"><i class="fas fa-user-plus"></i> Register</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section - Centered with Background Image -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Good Food Shouldn't<br>Go to Waste</h1>
+        <p>Connecting restaurants with charities to reduce food waste and feed those in need.</p>
+        <div>
+            <a href="register.html" class="btn btn-primary">Register Now →</a>
+        </div>
+    </div>
+</section>
+
+<!-- 📊 Our Impact So Far - LARGE SECTION -->
+<section class="stats-section">
+    <div class="section-header">
+        <h2>📊 Our Impact So Far</h2>
+        <p>Real numbers showing the difference we're making together</p>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🏪</div>
+            <div class="stat-number" id="totalRestaurants">0</div>
+            <div class="stat-label">Restaurants Partnered</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💚</div>
+            <div class="stat-number" id="totalCharities">0</div>
+            <div class="stat-label">Charities Registered</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-number" id="availableFood">0</div>
+            <div class="stat-label">Available Right Now</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🌾</div>
+            <div class="stat-number" id="foodSaved">0</div>
+            <div class="stat-label">Food Saved (kg)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-number">64%</div>
+            <div class="stat-label">AI Prediction Accuracy</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🍽️</div>
+            <div class="stat-number" id="mealsProvided">0</div>
+            <div class="stat-label">Meals Provided</div>
+        </div>
+    </div>
+</section>
+
+<!-- 🌍 The Impact We're Making -->
+<section class="impact-section">
+    <div class="section-header">
+        <h2>🌍 The Impact We're Making</h2>
+        <p>Before vs After - See the real difference</p>
+    </div>
+    <div class="impact-container">
+        <div class="impact-card">
+            <img class="impact-image" src="https://images.pexels.com/photos/5632394/pexels-photo-5632394.jpeg?w=400" alt="Food Waste Before">
+            <div class="impact-content">
+                <div class="impact-number">60%</div>
+                <div class="impact-label">Food Waste Before</div>
+                <div class="impact-desc">Restaurants struggling with excess food daily</div>
+            </div>
+        </div>
+        <div class="impact-card">
+            <img class="impact-image" src="https://images.pexels.com/photos/6646867/pexels-photo-6646867.jpeg?w=400" alt="Food Donation After">
+            <div class="impact-content">
+                <div class="impact-number">85%</div>
+                <div class="impact-label">Waste Reduction</div>
+                <div class="impact-desc">After joining ResQ-Food platform</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ✨ How It Works -->
+<section class="features-section">
+    <div class="section-header">
+        <h2>✨ How It Works</h2>
+        <p>Simple, smart, and effective solution to reduce food waste</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Smart Predictions</h3>
+            <p>AI analyzes patterns to predict daily food surplus with 64% accuracy</p>
+            <span class="feature-badge">Core Technology</span>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Real-time Listings</h3>
+            <p>Restaurants post surplus food. Charities see it instantly</p>
+            <span class="feature-badge">Instant Updates</span>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Smart Matching</h3>
+            <p>Connect with nearby charities for quick pickup</p>
+            <span class="feature-badge">Fast Response</span>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Track Impact</h3>
+            <p>Monitor food saved, meals provided, and CO₂ reduced</p>
+            <span class="feature-badge">Measurable Results</span>
+        </div>
+    </div>
+</section>
+
+<!-- 💬 What People Say -->
+<section class="testimonials-section">
+    <div class="section-header">
+        <h2>💬 What People Say</h2>
+        <p>Trusted by restaurants and charities across the city</p>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="testimonial-quote-icon">“</div>
+            <div class="testimonial-text">ResQ-Food helped us reduce waste by 70% in one month. The AI predictions are spot on!</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Chef Marco">
+                </div>
+                <div class="testimonial-info">
+                    <div class="testimonial-name">Chef Marco</div>
+                    <div class="testimonial-role">🍕 Pizza Paradise</div>
+                </div>
+            </div>
+            <div class="testimonial-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+        </div>
+
+        <div class="testimonial-card featured">
+            <div class="testimonial-quote-icon">“</div>
+            <div class="testimonial-text">We've fed 500+ additional families thanks to this platform. A game-changer for our community!</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sarah Johnson">
+                </div>
+                <div class="testimonial-info">
+                    <div class="testimonial-name">Sarah Johnson</div>
+                    <div class="testimonial-role">💚 City Food Bank</div>
+                </div>
+            </div>
+            <div class="testimonial-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="featured-badge">Most Helpful</div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-quote-icon">“</div>
+            <div class="testimonial-text">So easy to use. Our surplus gets picked up within 2 hours of posting.</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Maria Chen">
+                </div>
+                <div class="testimonial-info">
+                    <div class="testimonial-name">Maria Chen</div>
+                    <div class="testimonial-role">🍛 Indian Spice</div>
+                </div>
+            </div>
+            <div class="testimonial-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <h2>Ready to Make a Difference?</h2>
+    <p>Join restaurants and charities fighting food waste every day.</p>
+    <a href="register.html" class="btn btn-primary btn-cta">Register Now →</a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>© 2024 ResQ-Food - Food Waste Reduction Platform</p>
+    <p style="margin-top: 0.5rem; opacity: 0.7;">🌍 Saving food, feeding communities</p>
+</footer>
+
+<!-- Chat Widget -->
+<div class="chat-widget" onclick="showHelp()">
+    <i class="fas fa-comment-dots"></i>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:5000/api';
+    
+    function showHelp() {
+        alert('💬 ResQ-Food Assistant\n\nHow can I help you?\n\n📌 Register as Restaurant or Charity\n📌 Track impact statistics\n\n🌍 Together we reduce food waste!');
+    }
+    
+    async function loadStats() {
+        try {
+            const response = await fetch(`${API_BASE}/stats`);
+            const stats = await response.json();
+            
+            document.getElementById('totalRestaurants').textContent = stats.total_restaurants || 0;
+            document.getElementById('totalCharities').textContent = stats.total_charities || 0;
+            document.getElementById('availableFood').textContent = stats.available_food_items || 0;
+            document.getElementById('foodSaved').textContent = stats.food_saved_kg || 0;
+            document.getElementById('mealsProvided').textContent = (stats.food_saved_kg || 0) * 4;
+            
+            animateNumbers();
+        } catch (error) {
+            console.log('Using fallback values');
+        }
+    }
+    
+    function animateNumbers() {
+        const numbers = document.querySelectorAll('.stat-number');
+        numbers.forEach(el => {
+            const final = parseInt(el.textContent);
+            if (isNaN(final)) return;
+            
+            let current = 0;
+            const increment = final / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= final) {
+                    el.textContent = final;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current);
+                }
+            }, 30);
+        });
+    }
+    
+    loadStats();
+    setInterval(loadStats, 30000);
+</script>
+</body>
+</html>

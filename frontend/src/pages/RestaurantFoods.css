@@ -1,0 +1,396 @@
+:root {
+  --primary: #F59E0B;
+  --primary-dark: #D97706;
+  --accent: #667EEA;
+  --accent-dark: #4F46E5;
+  --surface: #FFFFFF;
+  --surface-strong: #F8FAFC;
+  --text: #0F172A;
+  --muted: #64748B;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+.restaurant-foods-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+.hero-restaurant-foods {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(249, 115, 22, 0.9)),
+              url('https://images.pexels.com/photos/1640760/pexels-photo-1640760.jpeg?w=1600');
+  background-size: cover;
+  background-position: center;
+  padding: 5rem 5% 4rem;
+  color: white;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 0.75rem;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0;
+  line-height: 1.05;
+}
+
+.hero-content p {
+  max-width: 540px;
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.8;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.restaurant-foods-container {
+  max-width: 1300px;
+  margin: -3rem auto 4rem;
+  padding: 0 5%;
+}
+
+.restaurant-summary-panel,
+.selection-toolbar,
+.error-panel,
+.loading-panel,
+.empty-state {
+  background: white;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.restaurant-summary-panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.restaurant-type-badge {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  background: rgba(249, 115, 22, 0.12);
+  color: var(--primary-dark);
+  border-radius: 999px;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.restaurant-summary-panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  color: var(--text);
+}
+
+.restaurant-summary-panel p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.restaurant-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.restaurant-stats div {
+  background: var(--surface-strong);
+  border-radius: 20px;
+  padding: 1rem 1.25rem;
+}
+
+.restaurant-stats span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.restaurant-stats strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+.selection-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar-label {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-primary,
+.btn-tertiary {
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  padding: 0.95rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(245, 158, 11, 0.22);
+}
+
+.btn-tertiary {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.btn-tertiary:hover {
+  transform: translateY(-2px);
+  background: #f1f5f9;
+}
+
+.message {
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.message.success {
+  background: #ecfdf5;
+  color: #166534;
+}
+
+.message.info {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.foods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.food-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 28px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.06);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.food-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 24px 40px rgba(245, 158, 11, 0.14);
+}
+
+.food-card-select {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.food-card-select input {
+  width: 16px;
+  height: 16px;
+}
+
+.food-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.food-emoji {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(249, 115, 22, 0.12));
+}
+
+.food-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.food-restaurant {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.food-description {
+  color: var(--muted);
+  line-height: 1.7;
+  min-height: 3.2rem;
+}
+
+.food-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.food-badge {
+  display: inline-flex;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--success);
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.expiry-pill {
+  display: inline-flex;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.expiry-pill.normal {
+  background: #ecfdf5;
+  color: #166534;
+}
+
+.expiry-pill.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.expiry-pill.urgent,
+.expiry-pill.expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.food-card-footer {
+  margin-top: auto;
+}
+
+.food-card-footer .btn-primary {
+  width: 100%;
+}
+
+.loading-panel,
+.error-panel,
+.empty-state {
+  text-align: center;
+}
+
+.loading-panel .loader {
+  width: 64px;
+  height: 64px;
+  border: 8px solid rgba(255, 255, 255, 0.25);
+  border-top-color: white;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  animation: spin 1s linear infinite;
+}
+
+.empty-state h3,
+.error-panel h3 {
+  margin-bottom: 0.75rem;
+}
+
+.empty-state p,
+.error-panel p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .restaurant-summary-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .foods-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

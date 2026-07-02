@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Surplus Food - ResQ-Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #D97706;
+            --primary-light: #FBBF24;
+            --primary-bg: rgba(245, 158, 11, 0.1);
+            --secondary: #3B82F6;
+            --secondary-dark: #2563EB;
+            --accent: #8B5CF6;
+            --dark: #1E293B;
+            --dark-light: #334155;
+            --gray: #64748B;
+            --gray-light: #94A3B8;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --gradient-primary: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            --gradient-secondary: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            --gradient-dark: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation - MATCHES LANDING PAGE */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            padding-top: 80px;
+        }
+
+        /* Hero Section - MATCHES LANDING PAGE */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?w=1600');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Content Wrapper */
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* Two Column Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        /* Form Card - MATCHES LANDING PAGE CARDS */
+        .form-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #E2E8F0;
+        }
+
+        .form-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header .icon {
+            font-size: 2.5rem;
+            background: var(--primary-bg);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--primary);
+        }
+
+        .form-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .form-header p {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.85rem;
+        }
+
+        .form-group label i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-bg);
+        }
+
+        /* Submit Button - MATCHES LANDING PAGE BUTTONS */
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            display: none;
+            font-size: 0.85rem;
+        }
+
+        .alert.success {
+            display: block;
+            background: #D1FAE5;
+            color: #065F46;
+            border-left: 3px solid var(--primary);
+        }
+
+        .alert.error {
+            display: block;
+            background: #FEE2E2;
+            color: #991B1B;
+            border-left: 3px solid #EF4444;
+        }
+
+        /* Impact Cards - MATCHES LANDING PAGE STAT CARDS */
+        .impact-section {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #E2E8F0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .impact-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .impact-card {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-3px);
+            background: var(--primary-bg);
+        }
+
+        .impact-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .impact-label {
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+        }
+
+        /* Tips Grid - MATCHES LANDING PAGE FEATURES */
+        .tips-section {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #E2E8F0;
+        }
+
+        .tips-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--light);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .tip-item:hover {
+            background: var(--primary-bg);
+            transform: translateX(3px);
+        }
+
+        .tip-icon {
+            font-size: 1.2rem;
+        }
+
+        .tip-text h4 {
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .tip-text p {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        /* Recent Listings */
+        .recent-section {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #E2E8F0;
+        }
+
+        .recent-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .recent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .recent-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: var(--light);
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .recent-item:hover {
+            background: var(--primary-bg);
+            transform: translateX(3px);
+        }
+
+        .recent-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .recent-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .recent-restaurant {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .recent-quantity {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.85rem;
+        }
+
+        /* Food Gallery */
+        .gallery-section {
+            margin-top: 2rem;
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #E2E8F0;
+        }
+
+        .gallery-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 0.75rem;
+            font-size: 0.75rem;
+            text-align: center;
+            transition: bottom 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            bottom: 0;
+        }
+
+        /* Chat Widget - MATCHES LANDING PAGE */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chat-widget:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        .chat-widget i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* Footer - MATCHES LANDING PAGE */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <span>🍽️</span> ResQ-Food
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="foods.html"><i class="fas fa-utensils"></i> Available Food</a></li>
+        <li><a href="post.html" class="active"><i class="fas fa-plus-circle"></i> Post Surplus</a></li>
+        <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        <li><a href="register.html"><i class="fas fa-user-plus"></i> Register</a></li>
+    </ul>
+</nav>
+
+<div class="main-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1><i class="fas fa-hand-holding-heart"></i> Give Food, Not Waste</h1>
+        <p>Every meal you post can feed someone in need. Join the movement to reduce food waste.</p>
+    </section>
+
+    <div class="content-wrapper">
+        <div class="two-columns">
+            <!-- Left Column - Form -->
+            <div>
+                <div class="form-card">
+                    <div class="form-header">
+                        <div class="icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h2>List Your Surplus Food</h2>
+                        <p>Fill out the form below to donate excess food</p>
+                    </div>
+                    
+                    <form id="foodForm">
+                        <div class="form-group">
+                            <label><i class="fas fa-store"></i> Restaurant *</label>
+                            <select id="restaurantId" required>
+                                <option value="1">🍕 Pizza Paradise</option>
+                                <option value="2">🍣 Sushi Master</option>
+                                <option value="3">🍔 Burger King</option>
+                                <option value="4">🍛 Indian Spice</option>
+                                <option value="5">🍝 Italian Bistro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-utensils"></i> Food Name *</label>
+                            <input type="text" id="foodName" placeholder="e.g., Margherita Pizza, Vegetable Curry" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-weight-hanging"></i> Quantity (kg) *</label>
+                            <input type="number" id="quantity" step="0.1" placeholder="e.g., 5.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-align-left"></i> Description</label>
+                            <textarea id="description" rows="3" placeholder="Describe the food (ingredients, packaging, allergens, etc.)"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Expiry Date & Time *</label>
+                            <input type="datetime-local" id="expiry" required>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Post Surplus Food
+                        </button>
+                    </form>
+
+                    <div id="alert" class="alert"></div>
+                </div>
+            </div>
+
+            <!-- Right Column - Stats & Info -->
+            <div>
+                <!-- Impact Stats -->
+                <div class="impact-section">
+                    <h3><i class="fas fa-chart-line"></i> Your Impact</h3>
+                    <div class="impact-grid">
+                        <div class="impact-card">
+                            <div class="impact-icon">🌾</div>
+                            <div class="impact-value" id="totalSaved">0</div>
+                            <div class="impact-label">kg Food Saved</div>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-icon">🍽️</div>
+                            <div class="impact-value" id="totalMeals">0</div>
+                            <div class="impact-label">Meals Provided</div>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-icon">🌍</div>
+                            <div class="impact-value" id="co2Saved">0</div>
+                            <div class="impact-label">kg CO₂ Saved</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips -->
+                <div class="tips-section">
+                    <h3><i class="fas fa-lightbulb"></i> Pro Tips</h3>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <div class="tip-icon">⏰</div>
+                            <div class="tip-text">
+                                <h4>Post Early</h4>
+                                <p>4+ hours before expiry</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon">📸</div>
+                            <div class="tip-text">
+                                <h4>Add Photos</h4>
+                                <p>40% more pickups</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon">📝</div>
+                            <div class="tip-text">
+                                <h4>Be Detailed</h4>
+                                <p>Include allergens</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon">🔄</div>
+                            <div class="tip-text">
+                                <h4>Update Status</h4>
+                                <p>Remove when claimed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Listings -->
+                <div class="recent-section">
+                    <h3><i class="fas fa-history"></i> Recent Donations</h3>
+                    <div class="recent-list" id="recentList">
+                        <div style="text-align: center; padding: 2rem;">
+                            <i class="fas fa-spinner fa-spin"></i> Loading...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Food Gallery -->
+        <div class="gallery-section">
+            <h3><i class="fas fa-images"></i> Fresh Food Gallery</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?w=400" alt="Margherita Pizza">
+                    <div class="gallery-overlay">🍕 Margherita Pizza</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?w=400" alt="Spaghetti Carbonara">
+                    <div class="gallery-overlay">🍝 Spaghetti Carbonara</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?w=400" alt="Classic Burger">
+                    <div class="gallery-overlay">🍔 Classic Burger</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?w=400" alt="Butter Chicken">
+                    <div class="gallery-overlay">🍛 Butter Chicken</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?w=400" alt="Fresh Salad">
+                    <div class="gallery-overlay">🥗 Fresh Salad</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1059905/pexels-photo-1059905.jpeg?w=400" alt="Dessert Platter">
+                    <div class="gallery-overlay">🍰 Dessert Platter</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?w=400" alt="Beverages">
+                    <div class="gallery-overlay">🥤 Fresh Beverages</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© 2024 ResQ-Food - Food Waste Reduction Platform</p>
+    <p style="margin-top: 0.5rem; opacity: 0.7;">🌍 Together we can end food waste</p>
+</footer>
+
+<div class="chat-widget" onclick="showHelp()">
+    <i class="fas fa-comment-dots"></i>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:5000/api';
+    
+    function showHelp() {
+        alert('💬 Need help?\n\n📝 How to post food:\n1. Select your restaurant\n2. Enter food name & quantity\n3. Set expiry time (4+ hours ahead)\n4. Add description for safety\n5. Click "Post Surplus Food"\n\n✅ Your food will appear on the Available Food page!');
+    }
+    
+    function setDefaultExpiry() {
+        const expiryInput = document.getElementById('expiry');
+        const defaultDate = new Date();
+        defaultDate.setHours(defaultDate.getHours() + 4);
+        expiryInput.value = defaultDate.toISOString().slice(0, 16);
+    }
+    
+    async function loadStats() {
+        try {
+            const response = await fetch(`${API_BASE}/stats`);
+            const stats = await response.json();
+            
+            document.getElementById('totalSaved').textContent = stats.food_saved_kg || 0;
+            document.getElementById('totalMeals').textContent = (stats.food_saved_kg || 0) * 4;
+            document.getElementById('co2Saved').textContent = Math.round((stats.food_saved_kg || 0) * 2.5);
+        } catch (error) {
+            console.log('Stats not available');
+        }
+    }
+    
+    async function loadRecentListings() {
+        try {
+            const response = await fetch(`${API_BASE}/food/listings`);
+            const foods = await response.json();
+            const recentDiv = document.getElementById('recentList');
+            
+            if (foods && foods.length > 0) {
+                const recentItems = foods.slice(0, 5);
+                recentDiv.innerHTML = recentItems.map(food => `
+                    <div class="recent-item" onclick="window.location.href='foods.html'">
+                        <div class="recent-info">
+                            <div class="recent-name">${food.food_name}</div>
+                            <div class="recent-restaurant">${food.restaurant_name}</div>
+                        </div>
+                        <div class="recent-quantity">${food.quantity_kg} kg</div>
+                    </div>
+                `).join('');
+            } else {
+                recentDiv.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--gray);"><i class="fas fa-info-circle"></i> No recent listings. Be the first to donate!</div>';
+            }
+        } catch (error) {
+            recentDiv.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--gray);"><i class="fas fa-exclamation-triangle"></i> Unable to load listings</div>';
+        }
+    }
+    
+    document.getElementById('foodForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const alertDiv = document.getElementById('alert');
+        alertDiv.className = 'alert';
+        alertDiv.style.display = 'none';
+        
+        const foodData = {
+            restaurant_id: parseInt(document.getElementById('restaurantId').value),
+            food_name: document.getElementById('foodName').value,
+            quantity_kg: parseFloat(document.getElementById('quantity').value),
+            expiry_time: document.getElementById('expiry').value,
+            description: document.getElementById('description').value || 'Fresh surplus food available'
+        };
+        
+        if (!foodData.food_name || !foodData.quantity_kg || !foodData.expiry_time) {
+            alertDiv.className = 'alert error';
+            alertDiv.style.display = 'block';
+            alertDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please fill all required fields!';
+            return;
+        }
+        
+        if (foodData.quantity_kg <= 0) {
+            alertDiv.className = 'alert error';
+            alertDiv.style.display = 'block';
+            alertDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Quantity must be greater than 0!';
+            return;
+        }
+        
+        const submitBtn = document.querySelector('.submit-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Posting...';
+        submitBtn.disabled = true;
+        
+        try {
+            const response = await fetch(`${API_BASE}/food/listing`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(foodData)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                alertDiv.className = 'alert success';
+                alertDiv.style.display = 'block';
+                alertDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${result.message}<br>📦 ${foodData.quantity_kg}kg of ${foodData.food_name} has been listed!`;
+                
+                document.getElementById('foodForm').reset();
+                setDefaultExpiry();
+                loadRecentListings();
+                loadStats();
+                
+                alertDiv.scrollIntoView({ behavior: 'smooth' });
+                
+                setTimeout(() => {
+                    if (confirm('✓ Food posted successfully!\n\nView your listing on the Available Food page?')) {
+                        window.location.href = 'foods.html';
+                    }
+                }, 1500);
+            } else {
+                throw new Error(result.error || 'Failed to post food');
+            }
+        } catch (error) {
+            alertDiv.className = 'alert error';
+            alertDiv.style.display = 'block';
+            alertDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> Error: ${error.message}<br>Make sure the backend server is running!`;
+        } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+    
+    setDefaultExpiry();
+    loadStats();
+    loadRecentListings();
+    setInterval(() => {
+        loadStats();
+        loadRecentListings();
+    }, 30000);
+</script>
+</body>
+</html>
